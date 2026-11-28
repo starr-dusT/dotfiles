@@ -11,6 +11,7 @@
           "tstarr" = {
             credentialsFile = config.age.secrets."cloudflared/tstarr.json".path;
             default = "http_status:404";
+            protocol = "http2";
           };
         };
       };
