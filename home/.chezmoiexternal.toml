@@ -1,0 +1,5 @@
+[".es-de/themes/techdweeb-es-de"]
+    type = "archive"
+    url = "https://github.com/anthonycaccese/techdweeb-es-de/archive/3f4bcc47da90a9f8e4caa30eae008870258e296a.tar.gz"
+    exact = true
+    stripComponents = 1
