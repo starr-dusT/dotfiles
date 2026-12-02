@@ -21,23 +21,7 @@
       ];
 
       preferences.backup-config = {
-        "torus-rsync" = {
-          path = "ssh://fm2120@fm2120.rsync.net//data1/home/fm2120/store/torus.borg";
-          label = "rsync";
-          remote_path = "borg1";
-          additionalSources = [
-            "/engi/backup"
-            "/podman/databasus"
-          ];
-          commands = [
-            {
-              before = "everything";
-              when = [ "create" ];
-              run = [ "${pkgs.tree}/bin/tree /engi > /engi/backup/tree.txt" ];
-            }
-          ];
-        };
-        "torus-drive" = {
+        "torus-adrive" = {
           path = "/media/clone/store/torus.borg";
           label = "drive";
           remote_path = "borg";
@@ -55,6 +39,22 @@
             {
               before = "repository";
               run = [ "${pkgs.util-linux}/bin/findmnt /media/clone > /dev/null || exit 75" ];
+            }
+          ];
+        };
+        "torus-brsync" = {
+          path = "ssh://fm2120@fm2120.rsync.net//data1/home/fm2120/store/torus.borg";
+          label = "rsync";
+          remote_path = "borg1";
+          additionalSources = [
+            "/engi/backup"
+            "/podman/databasus"
+          ];
+          commands = [
+            {
+              before = "everything";
+              when = [ "create" ];
+              run = [ "${pkgs.tree}/bin/tree /engi > /engi/backup/tree.txt" ];
             }
           ];
         };

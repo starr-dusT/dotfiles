@@ -31,6 +31,7 @@
 
         self.modules.nixos.syncthing
         self.modules.nixos.borgmatic
+        self.modules.nixos.node-exporter
       ];
 
       preferences.hostname = "kestrel";
