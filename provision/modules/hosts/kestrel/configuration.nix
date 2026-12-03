@@ -24,6 +24,7 @@
         self.modules.nixos.programming
 
         self.modules.nixos.emulation
+        self.modules.nixos.retro
         self.modules.nixos.pc
 
         self.modules.nixos.docker
