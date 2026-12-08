@@ -4,7 +4,7 @@ update:
     sudo nixos-rebuild switch --flake .#$(hostname)
 
 [working-directory: 'provision']
-ship ships user="tstarr":
+ship ships="kestrel,vortex-1,vortex-2,vortex-3,tetragon,torus,stormwalker" user="tstarr":
     cd ~/.local/share/chezmoi/provision
     IFS=','; \
     ships={{ships}}; \
