@@ -14,9 +14,8 @@
 
       services.adguardhome = {
         enable = true;
-        host = "0.0.0.0";
-        port = 3003;
         settings = {
+          http.address = "0.0.0.0:3003";
           dns = {
             upstream_dns = [
               "127.0.0.1:5353"
