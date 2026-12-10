@@ -19,35 +19,51 @@ let
     vortex-2
     vortex-3
   ];
-in
-{
-  "cloudflared/tstarr.json.age".publicKeys = systems;
-  "git/github_personal.age".publicKeys = systems;
-  "wireguard/kestrel.age".publicKeys = systems;
-  "wireguard/torus.age".publicKeys = systems;
-  "ssh/kestrel.age".publicKeys = systems;
-  "ssh/torus.age".publicKeys = systems;
-  "ssh/hass.age".publicKeys = systems;
-  "ssh/rdp.age".publicKeys = systems;
-  "borg/password.age".publicKeys = systems;
-  "borg/rsync/id_rsa.age".publicKeys = systems;
-  "borg/rsync/id_rsa.pub.age".publicKeys = systems;
-  "kube/token.age".publicKeys = systems;
-  "kube/homedb_pass.age".publicKeys = systems;
-  "syncthing/kestrel/key.pem.age".publicKeys = systems;
-  "syncthing/kestrel/cert.pem.age".publicKeys = systems;
-  "syncthing/torus/key.pem.age".publicKeys = systems;
-  "syncthing/torus/cert.pem.age".publicKeys = systems;
-  "syncthing/stormwalker/key.pem.age".publicKeys = systems;
-  "syncthing/stormwalker/cert.pem.age".publicKeys = systems;
-  "smb/torus.age".publicKeys = systems;
-  # Only hosts that push to the attic cache
-  "attic/push-token.age".publicKeys = [
+  admin = [ kestrel ];
+  desktops = [
     kestrel
-    tetragon
-    torus
+    nesario
+    shivan
+    stormwalker
+  ];
+  vortex = [
     vortex-1
     vortex-2
     vortex-3
   ];
+in
+{
+  "git/github_personal.age".publicKeys = systems;
+
+  "ssh/rdp.age".publicKeys = desktops;
+  "smb/torus.age".publicKeys = desktops;
+  "kube/homedb_pass.age".publicKeys = desktops;
+
+  "attic/push-token.age".publicKeys =
+    admin
+    ++ [
+      tetragon
+      torus
+    ]
+    ++ vortex;
+
+  "borg/password.age".publicKeys = admin ++ [ torus ];
+  "borg/rsync/id_rsa.age".publicKeys = admin ++ [ torus ];
+  "borg/rsync/id_rsa.pub.age".publicKeys = admin ++ [ torus ];
+  "ssh/kestrel.age".publicKeys = admin;
+  "ssh/torus.age".publicKeys = admin ++ [ torus ];
+
+  "kube/token.age".publicKeys = admin ++ vortex;
+
+  "cloudflared/tstarr.json.age".publicKeys = admin ++ [ tetragon ];
+  "ssh/hass.age".publicKeys = admin ++ [ tetragon ];
+  "wireguard/torus.age".publicKeys = admin ++ [ tetragon ];
+
+  "wireguard/kestrel.age".publicKeys = admin;
+  "syncthing/kestrel/key.pem.age".publicKeys = admin;
+  "syncthing/kestrel/cert.pem.age".publicKeys = admin;
+  "syncthing/torus/key.pem.age".publicKeys = admin ++ [ torus ];
+  "syncthing/torus/cert.pem.age".publicKeys = admin ++ [ torus ];
+  "syncthing/stormwalker/key.pem.age".publicKeys = admin ++ [ stormwalker ];
+  "syncthing/stormwalker/cert.pem.age".publicKeys = admin ++ [ stormwalker ];
 }
