@@ -79,7 +79,8 @@
                 };
                 "org/gnome/settings-daemon/plugins/media-keys" = {
                   play = [ "<Super>p" ];
-                  screensaver = [ "<Super>Space" ];
+                  screensaver = [ ];
+                  rotate-video-lock-static = [ ];
                 };
                 "org/gnome/desktop/wm/keybindings" = {
                   switch-to-workspace-1 = [ "<Super>1" ];
@@ -130,6 +131,11 @@
                   binding = "<Super><Control>l";
                   command = "display-switch -p kestrel-living";
                   name = "Kestrel display in Living Room";
+                };
+                "3" = {
+                  binding = "<Super>o";
+                  command = "loginctl lock-session";
+                  name = "Lock screen";
                 };
               });
         };

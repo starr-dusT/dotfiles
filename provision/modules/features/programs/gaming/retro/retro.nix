@@ -2,7 +2,7 @@
 # under ~/.es-de instead of /storage:
 #
 #   ~/.es-de/roms/<system>   ROMs and battery saves (saves sit next to the ROM, as on ROCKNIX)
-#   ~/.es-de/roms/bios       BIOS files
+#   ~/.es-de/roms/bios       BIOS files (PS2: roms/bios/pcsx2/bios)
 #   ~/.es-de/roms/screenshots
 #   ~/.es-de/states          save states (ROCKNIX: ~/.config/retroarch/states)
 #   ~/.es-de/...             ES-DE settings, gamelists, scraped media and themes
@@ -39,6 +39,7 @@
         # Sony
         pcsx-rearmed # psx
         ppsspp # psp (ROCKNIX: ppsspp standalone)
+        pcsx2 # ps2 (LRPS2)
 
         # NEC
         beetle-pce-fast # pcengine, pcenginecd, tg16, tg-cd
@@ -96,12 +97,14 @@
         fds = "Nestopia UE";
         gameandwatch = "Handheld Electronic (GW)";
         psx = "PCSX ReARMed";
+        ps2 = "LRPS2";
         pcengine = "Beetle PCE FAST";
         pcenginecd = "Beetle PCE FAST";
         tg16 = "Beetle PCE FAST";
         tg-cd = "Beetle PCE FAST";
         atari5200 = "Atari800";
         c64 = "VICE x64 Fast";
+        switch = "Ryujinx (Standalone)";
       };
 
       retroarch = pkgs.retroarch-bare.wrapper {
@@ -239,6 +242,7 @@
       environment.systemPackages = [
         retroarch
         esde
+        pkgs.ryubing # switch (no RetroArch core; keys, firmware and saves live in ~/.config/Ryujinx)
       ];
 
       home-manager.users.${config.preferences.user} =

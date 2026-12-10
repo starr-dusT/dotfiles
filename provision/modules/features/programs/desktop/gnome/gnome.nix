@@ -266,6 +266,14 @@
                 sleep-inactive-ac-timeout = 0;
                 sleep-inactive-battery-timeout = 15;
               };
+              # Blank and lock after 15 minutes idle
+              "org/gnome/desktop/session" = {
+                idle-delay = mkUint32 900;
+              };
+              "org/gnome/desktop/screensaver" = {
+                lock-enabled = true;
+                lock-delay = mkUint32 0;
+              };
               "org/gnome/nautilus/preferences" = {
                 "default-folder-viewer" = "list-view";
               };
