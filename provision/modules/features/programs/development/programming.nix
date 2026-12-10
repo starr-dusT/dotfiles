@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.nixos.programming =
-    { pkgs, config, ... }:
+    { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
         nodejs # JavaScript runtime built on Chrome's V8 JavaScript engine
@@ -29,12 +29,6 @@
             black # Modular source code checker: pep8, pyflakes and co
           ]
         ))
-      ];
-
-      # Needed for devenv
-      nix.settings.trusted-users = [
-        "root"
-        "${config.preferences.user}"
       ];
     };
 }
