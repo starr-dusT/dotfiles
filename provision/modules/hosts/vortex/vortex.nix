@@ -7,6 +7,7 @@
         self.modules.nixos.core
         self.modules.nixos.programming
         self.modules.nixos.node-exporter
+        self.modules.nixos.attic-watch-store
       ];
 
       # Use normal kernel

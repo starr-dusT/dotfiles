@@ -41,4 +41,13 @@ in
   "syncthing/stormwalker/key.pem.age".publicKeys = systems;
   "syncthing/stormwalker/cert.pem.age".publicKeys = systems;
   "smb/torus.age".publicKeys = systems;
+  # Only hosts that push to the attic cache
+  "attic/push-token.age".publicKeys = [
+    kestrel
+    tetragon
+    torus
+    vortex-1
+    vortex-2
+    vortex-3
+  ];
 }
