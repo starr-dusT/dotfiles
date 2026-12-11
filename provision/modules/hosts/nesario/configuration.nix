@@ -23,6 +23,5 @@
       # Set networking options
       networking.hostName = "nesario";
       networking.firewall.checkReversePath = "loose";
-      networking.firewall.enable = false;
     };
 }

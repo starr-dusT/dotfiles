@@ -14,6 +14,8 @@
       programs.steam = {
         enable = true;
         package = with pkgs; steam.override { extraPkgs = pkgs: [ attr ]; }; # https://github.com/NixOS/nixpkgs/issues/236561
+        remotePlay.openFirewall = true;
+        localNetworkGameTransfers.openFirewall = true;
       };
     };
 }

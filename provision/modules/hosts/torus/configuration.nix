@@ -36,7 +36,8 @@
       boot.kernel.sysctl."net.ipv4.conf.all.forwarding" = true; # Needed for wireguard-server
       networking = {
         hostName = "torus";
-        firewall.enable = false;
+        # Docker compose stacks (arrs via gluetun: 6789 7878 8089 8989 9696, guacamole: 8080 4822)
+        # publish through Docker's own iptables rules, which bypass this firewall
         firewall.checkReversePath = "loose";
         useDHCP = false;
         defaultGateway = {

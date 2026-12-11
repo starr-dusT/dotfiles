@@ -15,7 +15,6 @@
 
       networking = {
         tempAddresses = "disabled";
-        firewall.enable = false;
         useDHCP = false;
         defaultGateway = {
           address = "69.69.1.1";
@@ -36,11 +35,25 @@
       networking.firewall.allowedTCPPorts = [
         6443 # Kubernetes API
         10250 # Kubelet API
-        2379
-        2380
+        2379 # etcd client
+        2380 # etcd peer
+        80 # Traefik (svclb hostPort)
+        443 # Traefik (svclb hostPort)
+      ];
+      networking.firewall.allowedTCPPortRanges = [
+        {
+          # NodePorts (database services used by scripts and databasus)
+          from = 30000;
+          to = 32767;
+        }
       ];
       networking.firewall.allowedUDPPorts = [
         8472 # Flannel VXLAN
+      ];
+      # Pod traffic to the host (local pods and other nodes' pods)
+      networking.firewall.trustedInterfaces = [
+        "cni0"
+        "flannel.1"
       ];
 
       environment.systemPackages = with pkgs; [

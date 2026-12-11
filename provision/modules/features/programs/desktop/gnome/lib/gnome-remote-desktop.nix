@@ -43,7 +43,10 @@
 
       config = lib.mkIf cfg.enable {
         networking.firewall = {
-          allowedTCPPorts = [ 3389 ]; # RDP
+          allowedTCPPorts = [
+            3389 # RDP (system/headless)
+            3390 # RDP (user desktop sharing, moves here when 3389 is taken)
+          ];
           allowedUDPPorts = [ 3389 ]; # RDP
         };
 

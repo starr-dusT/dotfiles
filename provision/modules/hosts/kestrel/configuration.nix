@@ -58,7 +58,6 @@
       # Set networking options
       networking.hostName = "kestrel";
       networking.firewall.checkReversePath = "loose";
-      networking.firewall.enable = false;
 
       # Needed for home-assistant commands to control kestrel
       users.users."${user}".openssh.authorizedKeys.keyFiles = [

@@ -26,6 +26,5 @@
       # Set networking options
       networking.hostName = "shivan";
       networking.firewall.checkReversePath = "loose";
-      networking.firewall.enable = false;
     };
 }

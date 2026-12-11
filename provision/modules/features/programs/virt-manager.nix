@@ -11,6 +11,9 @@
       virtualisation.libvirtd.qemu.swtpm.enable = true;
       programs.dconf.enable = true;
 
+      # VMs need DHCP/DNS from libvirt's dnsmasq on the host
+      networking.firewall.trustedInterfaces = [ "virbr0" ];
+
       users.users.${config.preferences.user} = {
         extraGroups = [ "libvirtd" ];
       };

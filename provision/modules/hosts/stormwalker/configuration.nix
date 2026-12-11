@@ -33,7 +33,6 @@
       # Set networking options
       networking.hostName = "stormwalker";
       networking.firewall.checkReversePath = "loose";
-      networking.firewall.enable = false;
 
       # Disable internal bluetooth module
       services.udev.extraRules = ''
