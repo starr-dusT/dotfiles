@@ -34,7 +34,6 @@
         self.modules.nixos.syncthing
         self.modules.nixos.borgmatic
         self.modules.nixos.node-exporter
-        self.modules.nixos.attic-watch-store
       ];
 
       preferences.hostname = "kestrel";
