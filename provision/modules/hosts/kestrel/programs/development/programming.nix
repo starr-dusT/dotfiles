@@ -7,9 +7,9 @@
         opencode # AI coding agent built for the terminal
       ];
 
-      services.ollama = {
-        enable = true;
-        package = pkgs.ollama-cuda;
-      };
+      #services.ollama = {
+      #  enable = true;
+      #  package = pkgs.ollama-cuda;
+      #};
     };
 }

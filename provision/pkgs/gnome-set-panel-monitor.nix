@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation {
   pname = "gnome-set-panel-monitor";
-  version = "git-2026-05-25";
+  version = "git-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "starr-dusT";
     repo = "gnome-set-panel-monitor";
-    rev = "24d307c9053dec9829eae88005eb0c0986f037dc";
-    hash = "sha256-wek8WyYj7C01NhtdHDQwUDsiwBQVnY02602Vli5w+k4=";
+    rev = "9629c034a7bd67b8f00b30ef4a30eeee9f5a4c48";
+    hash = "sha256-ARLyHZhcH5AFdZV0Y02PCEvLt/LkQloytE+VPE9OaYU=";
   };
 
   installPhase = ''
