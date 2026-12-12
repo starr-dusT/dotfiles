@@ -13,10 +13,6 @@
             "root"
             "${config.preferences.user}"
           ];
-          substituters = [ "http://attic.vortex-1.lan/fleet" ];
-          trusted-public-keys = [ "fleet:ljx/ga7a2Av6reZBusP6EVEvMzPDwWO/ytRt9FSCQ04=" ];
-          connect-timeout = 5;
-          fallback = true;
         };
         gc = {
           automatic = true;

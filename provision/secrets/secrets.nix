@@ -39,14 +39,6 @@ in
   "smb/torus.age".publicKeys = desktops;
   "kube/homedb_pass.age".publicKeys = desktops;
 
-  "attic/push-token.age".publicKeys =
-    admin
-    ++ [
-      tetragon
-      torus
-    ]
-    ++ vortex;
-
   "borg/password.age".publicKeys = admin ++ [ torus ];
   "borg/rsync/id_rsa.age".publicKeys = admin ++ [ torus ];
   "borg/rsync/id_rsa.pub.age".publicKeys = admin ++ [ torus ];
