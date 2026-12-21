@@ -22,7 +22,7 @@
           "autostart/mattermost.desktop".text = ''
             [Desktop Entry]
             Type=Application
-            Name=Discord
+            Name=Mattermost
             Exec=${pkgs.mattermost-desktop}/bin/mattermost-desktop
             NoDisplay=true
           '';

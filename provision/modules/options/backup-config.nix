@@ -5,7 +5,7 @@
       options.preferences = {
         backup-config = lib.mkOption {
           type = lib.types.attrs;
-          default = [ ];
+          default = { };
         };
       };
     };
