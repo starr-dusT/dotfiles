@@ -26,5 +26,10 @@
       # Set networking options
       networking.hostName = "shivan";
       networking.firewall.checkReversePath = "loose";
+
+      systemd.targets.sleep.enable = true;
+      systemd.targets.suspend.enable = true;
+      systemd.targets.hibernate.enable = true;
+      systemd.targets.hybrid-sleep.enable = true;
     };
 }
