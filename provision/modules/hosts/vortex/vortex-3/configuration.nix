@@ -49,8 +49,8 @@
       };
 
       services.k3s = {
-        clusterInit = true;
-        serverAddr = "";
+        # Joins the cluster vortex-1 initialized
+        serverAddr = "https://69.69.1.11:6443";
         nodeIP = "${address4},${address6}";
       };
     };
