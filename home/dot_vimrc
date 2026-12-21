@@ -115,15 +115,15 @@ map <leader>lp :lprev<CR>
 
 " next/last quickfix
 map <leader>cn :cnext<CR>
-map <leader>cp :cnext<CR>
+map <leader>cp :cprev<CR>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " misc keys
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 " yank and paste from system clipboard
-map <leader>y :"+y <cr>
-map <leader>p :"+p <cr>p
+noremap <leader>y "+y
+noremap <leader>p "+p
 
 " open help with word under cursor 
 map <leader>oh :execute "help " . expand("<cword>")<CR>
