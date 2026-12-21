@@ -14,7 +14,6 @@
         "/home/${user}"
       ];
       common_excludes = [
-        "/home/*/.?*" # Exclude dotfiles
         "home/*/Downloads"
         "home/*/Temp"
         # Common programming venvs
@@ -71,6 +70,9 @@
 
           source_directories = common_sources ++ (opts.additionalSources or [ ]);
           exclude_patterns = common_excludes ++ (opts.additionalExcludes or [ ]);
+          patterns = (map (p: "+ fm:${p}") (opts.additionalSources or [ ])) ++ [
+            "! fm:/home/*/.?*"
+          ];
 
           archive_name_format = "${hostname}.borg-{now}";
           compression = "zstd,22";
