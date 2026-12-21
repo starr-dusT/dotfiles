@@ -89,7 +89,7 @@
           # static dns entries
           address = [
             "/tetragon.lan/69.69.1.10"
-            "/tv.lan/69.69.1.87"
+            "/tv.lan/69.69.1.150"
             "/router.lan/69.69.1.1"
             "/vortex-1.lan/69.69.1.11"
             "/vortex-2.lan/69.69.1.12"
