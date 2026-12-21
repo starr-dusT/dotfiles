@@ -57,54 +57,58 @@
 
       services.borgmatic = {
         enable = true;
-        configurations = lib.mapAttrs (repo: opts: {
-          repositories = [
-            {
-              path = opts.path;
-              label = opts.label;
-            }
-          ];
-          ssh_command = "ssh -i /run/agenix/borg/rsync/id_rsa -o StrictHostKeyChecking=no";
-          encryption_passcommand = "cat /run/agenix/borg/password";
-          remote_path = opts.remote_path;
+        configurations = lib.mapAttrs (
+          repo: opts:
+          {
+            repositories = [
+              {
+                path = opts.path;
+                label = opts.label;
+              }
+            ];
+            ssh_command = "ssh -i /run/agenix/borg/rsync/id_rsa -o StrictHostKeyChecking=no";
+            encryption_passcommand = "cat /run/agenix/borg/password";
+            remote_path = opts.remote_path;
 
-          source_directories = common_sources ++ (opts.additionalSources or [ ]);
-          exclude_patterns = common_excludes ++ (opts.additionalExcludes or [ ]);
-          patterns = (map (p: "+ fm:${p}") (opts.additionalSources or [ ])) ++ [
-            "! fm:/home/*/.?*"
-          ];
+            source_directories = common_sources ++ (opts.additionalSources or [ ]);
+            exclude_patterns = common_excludes ++ (opts.additionalExcludes or [ ]);
+            patterns = (map (p: "+ fm:${p}") (opts.additionalSources or [ ])) ++ [
+              "! fm:/home/*/.?*"
+            ];
 
-          archive_name_format = "${hostname}.borg-{now}";
-          compression = "zstd,22";
-          verbosity = 1;
-          keep_daily = 7;
-          keep_weekly = 4;
-          keep_monthly = 6;
+            archive_name_format = "${hostname}.borg-{now}";
+            compression = "zstd,22";
+            verbosity = 1;
+            keep_daily = 7;
+            keep_weekly = 4;
+            keep_monthly = 6;
 
-          loki = {
-            url = "http://69.69.1.10:3030/loki/api/v1/push";
-            labels = {
-              job = "borgmatic";
-              label = opts.label;
-              host = "${hostname}";
+            loki = {
+              url = "http://69.69.1.10:3030/loki/api/v1/push";
+              labels = {
+                job = "borgmatic";
+                label = opts.label;
+                host = "${hostname}";
+              };
             };
-          };
 
-          checks = [
-            {
-              name = "repository";
-              frequency = "2 weeks";
-            }
-            {
-              name = "spot";
-              count_tolerance_percentage = 10;
-              data_sample_percentage = 1;
-              data_tolerance_percentage = 0.5;
-              xxh64sum_command = "/run/current-system/sw/bin/xxhsum -H64";
-            }
-          ];
-          relocated_repo_access_is_ok = true;
-        }) config.preferences.backup-config;
+            checks = [
+              {
+                name = "repository";
+                frequency = "2 weeks";
+              }
+              {
+                name = "spot";
+                count_tolerance_percentage = 10;
+                data_sample_percentage = 1;
+                data_tolerance_percentage = 0.5;
+                xxh64sum_command = "/run/current-system/sw/bin/xxhsum -H64";
+              }
+            ];
+            relocated_repo_access_is_ok = true;
+          }
+          // lib.optionalAttrs (opts ? commands) { inherit (opts) commands; }
+        ) config.preferences.backup-config;
       };
 
       systemd.timers.borgmatic = {
