@@ -6,7 +6,7 @@
       environment.systemPackages = [
         (pkgs.writeScriptBin "commit-vulcan" ''
           #!/bin/sh
-          REPO_PATH="$HOME/Documents/vault/vulcan"
+          REPO_PATH="$HOME/Documents/10-19_self/11_vaults/11.11_vulcan"
           MESSAGE="Automated commit: $(date '+%Y-%m-%d %H:%M:%S')"
 
           cd "$REPO_PATH" || exit 1
