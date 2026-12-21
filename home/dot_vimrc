@@ -141,11 +141,11 @@ map <leader>ff :find *
 map <leader>cc :cd<space>
 map <leader>cd :cd ~/.local/share/chezmoi  <cr>
 
-" functions keys
-map <F1> :set number!<CR> :set relativenumber!<CR>
-map <F2> :set list!<CR>
-map <F3> :set cursorline!<CR>
-map <F4> :set spell!<CR>
+" toggles (not F-keys: GNOME grabs F1-F7 for app hotkeys)
+nnoremap <leader>tn :set number! relativenumber!<CR>
+nnoremap <leader>tl :set list!<CR>
+nnoremap <leader>tc :set cursorline!<CR>
+nnoremap <leader>ts :set spell!<CR>
 
 " better use of arrow keys, number increment/decrement
 nnoremap <up> <C-a>
