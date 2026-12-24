@@ -24,6 +24,7 @@
         nnn # Terminal file manager with a focus on performance and ease of use
         dysk # A linux utility listing your filesystems
         wl-clipboard # Command-line copy/paste utilities for Wayland
+        ghostty.terminfo # Terminfo for ghostty so ssh sessions from it work on every host
         python3 # High-level dynamically-typed programming language
         wget # Tool for retrieving files using HTTP, HTTPS, and FTP
         e2fsprogs # Tools for creating and checking ext2/ext3/ext4 filesystems

@@ -64,21 +64,21 @@
       xdg.mime = {
         enable = true;
         defaultApplications = {
-          "inode/directory" = [ "pcmanfm.desktop" ];
-          "text/html" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/http" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/https" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/ftp" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/chrome" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/about" = [ "google-chrome.desktop" ];
-          "x-scheme-handler/unknown" = [ "google-chrome.desktop" ];
-          "application/x-extension-htm" = [ "google-chrome.desktop" ];
-          "application/x-extension-html" = [ "google-chrome.desktop" ];
-          "application/x-extension-shtml" = [ "google-chrome.desktop" ];
-          "application/xhtml+xml" = [ "google-chrome.desktop" ];
-          "application/x-extension-xhtml" = [ "google-chrome.desktop" ];
-          "application/x-extension-xht" = [ "google-chrome.desktop" ];
-          "application/pdf" = [ "google-chrome.desktop" ];
+          "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
+          "text/html" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/http" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/https" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/ftp" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/chrome" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/about" = [ "chromium-browser.desktop" ];
+          "x-scheme-handler/unknown" = [ "chromium-browser.desktop" ];
+          "application/x-extension-htm" = [ "chromium-browser.desktop" ];
+          "application/x-extension-html" = [ "chromium-browser.desktop" ];
+          "application/x-extension-shtml" = [ "chromium-browser.desktop" ];
+          "application/xhtml+xml" = [ "chromium-browser.desktop" ];
+          "application/x-extension-xhtml" = [ "chromium-browser.desktop" ];
+          "application/x-extension-xht" = [ "chromium-browser.desktop" ];
+          "application/pdf" = [ "chromium-browser.desktop" ];
         };
       };
     };

@@ -16,7 +16,7 @@
             [Desktop Entry]
             Type=Application
             Name=Steam
-            Exec=${pkgs.steam}/bin/steam -silent
+            Exec=${config.programs.steam.package}/bin/steam -silent
             NoDisplay=true
           '';
           "autostart/mattermost.desktop".text = ''

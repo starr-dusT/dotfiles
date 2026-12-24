@@ -18,10 +18,5 @@
           fi
         '')
       ];
-
-      # Every hour commit vulcan if it has changed
-      services.cron.systemCronJobs = [
-        "0 * * * * ${config.preferences.user} commit-vulcan"
-      ];
     };
 }

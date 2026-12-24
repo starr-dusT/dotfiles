@@ -22,8 +22,8 @@
         autoStart = true;
         image = "ghcr.io/netbootxyz/netbootxyz";
         volumes = [
-          "${cfldr}:/config"
-          "${cfldr}:/assets"
+          "${cfldr}/config:/config"
+          "${cfldr}/assets:/assets"
         ];
         ports = [
           "69:69/udp"

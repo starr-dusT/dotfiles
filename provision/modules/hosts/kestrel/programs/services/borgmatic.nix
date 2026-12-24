@@ -6,6 +6,13 @@
       user = "${config.preferences.user}";
       additions = [
         "/home/*/.config/sops"
+        # Emulator saves (dot-dirs are skipped by the common patterns)
+        "/home/*/.es-de/states"
+        "/home/*/.es-de/saves"
+        "/home/*/.es-de/gamelists"
+        "/home/*/.es-de/settings"
+        "/home/*/.config/Ryujinx/bis/user"
+        "/home/*/.config/Ryujinx/system"
       ];
       excludes = [
         "/home/*/Documents/20-29_hobbies/21_programming" # All code worth saving is version controlled

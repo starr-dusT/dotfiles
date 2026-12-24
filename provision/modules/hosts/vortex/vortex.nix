@@ -68,15 +68,16 @@
       # Needed for flux
       environment.variables.KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
 
-      # Allow user to read k3s.yaml
-      systemd.tmpfiles.rules = [
-        "f /etc/rancher/k3s/k3s.yaml 0600 ${config.preferences.user} users -"
-      ];
-
       services.k3s = {
         enable = true;
         role = "server";
         tokenFile = config.age.secrets."kube/token".path;
+        # Let the user (group users) read k3s.yaml; k3s rewrites it on every start,
+        # so a tmpfiles rule can't keep the permissions
+        extraFlags = [
+          "--write-kubeconfig-mode=0640"
+          "--write-kubeconfig-group=users"
+        ];
       };
     };
 }
