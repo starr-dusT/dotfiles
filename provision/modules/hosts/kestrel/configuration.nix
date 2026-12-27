@@ -23,6 +23,7 @@
         self.modules.nixos.engineering
         self.modules.nixos.notes
         self.modules.nixos.programming
+        self.modules.nixos.llm
 
         self.modules.nixos.emulation
         self.modules.nixos.retro
