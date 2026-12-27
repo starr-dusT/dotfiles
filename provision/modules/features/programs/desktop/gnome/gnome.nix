@@ -10,6 +10,7 @@
     {
       imports = with inputs.self.modules.nixos; [
         desktop
+        gnome-minimal
         gnome-keybinds
         kde-connect
         samba-client
@@ -53,13 +54,6 @@
         gnome-music # Music player and management application for GNOME
         gnome-shell-extensions # Extensions for enhancing functionality and customization in the GNOME
       ];
-
-      # Enable gnome
-      services = {
-        gvfs.enable = true;
-        displayManager.gdm.enable = true;
-        desktopManager.gnome.enable = true;
-      };
 
       # Gnome remote desktop setup
       age.secrets."ssh/rdp" = {
