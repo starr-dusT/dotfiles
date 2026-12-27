@@ -57,6 +57,11 @@ format-nix:
     treefmt .
 
 [working-directory: 'provision/secrets']
+edit-secret secret:
+    cd ~/.local/share/chezmoi/provision/secrets
+    sudo EDITOR=nvim agenix -i /etc/ssh/ssh_host_ed25519_key -e {{secret}}
+
+[working-directory: 'provision/secrets']
 rekey-secrets:
     cd ~/.local/share/chezmoi/provision/secrets
     sudo agenix -r -i /etc/ssh/ssh_host_ed25519_key
