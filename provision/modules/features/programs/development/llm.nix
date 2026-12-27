@@ -7,7 +7,7 @@
         enable = true;
         package = pkgs.llama-cpp.override { cudaSupport = true; };
         settings = {
-          host = "127.0.0.1";
+          host = "0.0.0.0"; # Reachable from libvirt VMs (virbr0 is trusted; LAN still firewalled)
           port = 8080;
 
           hf-repo = "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF";
