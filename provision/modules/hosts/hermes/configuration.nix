@@ -7,7 +7,7 @@
   };
 
   flake.modules.nixos.hermes =
-    { ... }:
+    { lib, ... }:
     {
       imports = [
         self.modules.nixos.core
@@ -23,5 +23,10 @@
       # Set networking options
       networking.hostName = "hermes";
       networking.firewall.checkReversePath = "loose";
+
+      # Use bios for hermes
+      boot.loader.systemd-boot.enable = lib.mkForce false;
+      boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
+      boot.loader.grub = { enable = true; device = "/dev/vda"; };
     };
 }
