@@ -1,7 +1,12 @@
 { inputs, ... }:
 {
   flake.modules.nixos.hermes =
-    { config, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       user = config.preferences.user;
     in
@@ -18,6 +23,13 @@
         file = ../../../../secrets/hermes/env.age;
         owner = user;
         mode = "0400";
+      };
+
+      # The Chromium Hermes downloads is a generic Linux build that NixOS can't run,
+      # so use the nixpkgs one. This lives in the machine-wide config because
+      # services.hermes-agent.settings only reaches the default profile, not named agents.
+      environment.etc."hermes/config.yaml".source = (pkgs.formats.yaml { }).generate "hermes-managed.yaml" {
+        browser.executable_path = lib.getExe pkgs.chromium;
       };
 
       home-manager.users.${user} = {
