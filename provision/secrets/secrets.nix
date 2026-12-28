@@ -60,4 +60,6 @@ in
   "syncthing/torus/cert.pem.age".publicKeys = admin ++ [ torus ];
   "syncthing/stormwalker/key.pem.age".publicKeys = admin ++ [ stormwalker ];
   "syncthing/stormwalker/cert.pem.age".publicKeys = admin ++ [ stormwalker ];
+
+  "hermes/env.age".publicKeys = admin ++ [ hermes ];
 }
