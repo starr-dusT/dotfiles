@@ -45,4 +45,6 @@
 13. Remove Wifi dongle, disable Wifi, and set:
     - `Settings -> Network Settings -> USB Gadget Function -> FILE_TRANSFER`
 
-14. Enjoy!
+14. For RG35XX do shaders per this: https://www.reddit.com/r/RG35XX_H/comments/1d6epb7/simple_guide_to_improving_rg35xxh_screen_color. Then save the preset and apply it as a global preset.
+
+15. Enjoy!
