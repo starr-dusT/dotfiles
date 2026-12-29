@@ -82,7 +82,11 @@
           ];
 
           # Dynamic dns by hostname
-          local = "/lan/";
+          local = [
+            "/lan/"
+            "/vortex-1.lan/"
+            "/budget.tstarr.us/"
+          ];
           domain = "lan";
           expand-hosts = true;
           no-hosts = true;
