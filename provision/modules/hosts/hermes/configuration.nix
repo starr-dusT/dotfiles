@@ -8,6 +8,9 @@
 
   flake.modules.nixos.hermes =
     { lib, ... }:
+    let
+      interface = "enp1s0";
+    in
     {
       imports = [
         self.modules.nixos.core
@@ -21,8 +24,28 @@
       powerManagement.cpuFreqGovernor = "performance";
 
       # Set networking options
-      networking.hostName = "hermes";
-      networking.firewall.checkReversePath = "loose";
+      networking = {
+        hostName = "hermes";
+        useDHCP = false;
+        defaultGateway = {
+          address = "192.168.122.1";
+          interface = "${interface}";
+        };
+        nameservers = [
+          "69.69.1.10"
+        ];
+        interfaces = {
+          "${interface}" = {
+            useDHCP = false;
+            ipv4.addresses = [
+              {
+                address = "192.168.122.58";
+                prefixLength = 24;
+              }
+            ];
+          };
+        };
+      };
 
       # Use bios for hermes
       boot.loader.systemd-boot.enable = lib.mkForce false;
